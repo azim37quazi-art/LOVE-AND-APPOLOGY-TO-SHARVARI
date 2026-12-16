@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOVE YOU SHARVARI🎀</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #2a1120 0%, #120810 65%, #090408 100%);
+      color: #fff5f8;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 20px 0;
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 540px;
+      padding: 24px;
+      text-align: center;
+      display: none;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .stage.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 182, 206, 0.22);
+      border-radius: 24px;
+      padding: 36px 28px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #ffd1e3;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: #e8c7d4;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .question-count {
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #ff9ec2;
+      margin-bottom: 12px;
+    }
+
+    .question-text {
+      font-size: 1.35rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+      line-height: 1.45;
+      color: #fff;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #ff5e99, #ff2e7a);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 24px rgba(255, 46, 122, 0.35);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(255, 46, 122, 0.5);
+    }
+
+    .option-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 182, 206, 0.28);
+      color: #fff5f8;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .option-btn:hover {
+      background: rgba(255, 94, 153, 0.25);
+      border-color: #ff85b3;
+      transform: translateX(4px);
+    }
+
+    /* STAGE 2: PINK ENVELOPE */
+    .envelope-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .envelope-hint {
+      font-size: 1.1rem;
+      color: #ffd1e3;
+      line-height: 1.5;
+    }
+
+    .envelope {
+      position: relative;
+      width: 260px;
+      height: 175px;
+      background: #ff8fb8;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 18px 40px rgba(255, 94, 153, 0.35);
+      transition: transform 0.3s ease;
+    }
+
+    .envelope:hover {
+      transform: scale(1.04);
+    }
+
+    .envelope::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 130px solid transparent;
+      border-right: 130px solid transparent;
+      border-top: 98px solid #ff6fa5;
+      transform-origin: top;
+      transition: transform 0.5s ease;
+      z-index: 3;
+    }
+
+    .envelope.open::before {
+      transform: rotateX(180deg);
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 130px solid #ffa3c5;
+      border-right: 130px solid #ffa3c5;
+      border-bottom: 92px solid #ffb5d0;
+      border-top: 83px solid transparent;
+      border-radius: 0 0 12px 12px;
+      z-index: 2;
+    }
+
+    .heart-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -35%);
+      width: 44px;
+      height: 44px;
+      background: #ff2e7a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      z-index: 4;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: opacity 0.3s ease;
+    }
+
+    .envelope.open .heart-seal {
+      opacity: 0;
+    }
+
+    /* LOVE LETTER */
+    .letter-card {
+      background: #fff7fa;
+      color: #3a1f2b;
+      border-radius: 20px;
+      padding: 32px 26px;
+      text-align: left;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.5);
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+
+    .letter-card h2 {
+      color: #c92a6a;
+      font-size: 1.45rem;
+      margin-bottom: 18px;
+    }
+
+    .letter-card p {
+      font-size: 0.98rem;
+      line-height: 1.72;
+      margin-bottom: 14px;
+    }
+
+    .letter-sign {
+      margin-top: 20px;
+      font-weight: 600;
+      color: #c92a6a;
+    }
+
+    .letter-footer {
+      text-align: center;
+      margin-top: 26px;
+    }
+
+    /* STAGE 3: POLAROID PHOTO GALLERY */
+    .gallery-title {
+      font-size: 1.75rem;
+      color: #ffd1e3;
+      margin-bottom: 8px;
+    }
+
+    .gallery-sub {
+      color: #e8c7d4;
+      font-size: 0.98rem;
+      margin-bottom: 28px;
+    }
+
+    .polaroid-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .polaroid {
+      background: #fff;
+      padding: 14px 14px 24px 14px;
+      border-radius: 8px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      width: 100%;
+      max-width: 340px;
+      transition: transform 0.3s ease;
+    }
+
+    .polaroid:nth-child(1) {
+      transform: rotate(-2deg);
+    }
+
+    .polaroid:nth-child(2) {
+      transform: rotate(2deg);
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.03);
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .polaroid-caption {
+      color: #3a1f2b;
+      font-size: 0.96rem;
+      font-weight: 500;
+      margin-top: 14px;
+      line-height: 1.45;
+    }
+
+    .final-note {
+      margin-top: 30px;
+      font-size: 1.15rem;
+      color: #ff9ec2;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STAGE 1A: WELCOME -->
+  <div id="welcome-stage" class="stage active">
+    <div class="card">
+      <h1>Hey, Sharvari ❤️</h1>
+      <p class="subtitle">I made a little something just for you.<br>Answer a few quick questions first?</p>
+      <button class="btn" onclick="startQuestions()">A little surprise for you ♡</button>
+    </div>
+  </div>
+
+  <!-- STAGE 1B: QUESTIONS -->
+  <div id="question-stage" class="stage">
+    <div class="card">
+      <div class="question-count" id="q-count">Question 1 of 4</div>
+      <div class="question-text" id="q-text"></div>
+      <div class="options" id="q-options"></div>
+    </div>
+  </div>
+
+  <!-- STAGE 2A: PINK ENVELOPE -->
+  <div id="envelope-stage" class="stage">
+    <div class="envelope-wrapper">
+      <div class="envelope-hint">There’s a letter inside for you…<br>Tap the envelope to open it 💌</div>
+      <div class="envelope" id="envelope" onclick="openEnvelope()">
+        <div class="envelope-pocket"></div>
+        <div class="heart-seal">❤️</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 2B: LOVE LETTER -->
+  <div id="letter-stage" class="stage">
+    <div class="letter-card">
+      <h2>To my Sharvari,</h2>
+
+      <p>First of all, thank you for sending me those gorgeous pictures today. Honestly, I couldn't stop staring at them. You looked breathtaking in that black traditional outfit—the jhumkas, the little nose pin, and that soft smile of yours completely stole my heart all over again. Even the sunset behind you didn't stand a chance.</p>
+
+      <p>Before anything else, I owe you a real, heartfelt apology. I am truly sorry for all the times I hurt you, for the silly arguments, the misunderstandings, and the moments where my ego or impatience got in the way of simply listening to you. You never deserved any of that, and I hate knowing I was ever the reason your smile faded, even for a second.</p>
+
+      <p>I know sorry can't undo the past, but I want to do better—not just in words, but in how I actually show up for you every day. I want us to understand each other more, fight less, and protect what we have with patience and care.</p>
+
+      <p>And here is the simplest, truest thing I want you to know: I love you, Sharvari. I love your smile, your warmth, the way you look at things, and the way even a normal day feels lighter just because you're in it. Out of everyone in this world, you are the one I want to keep choosing.</p>
+
+      <p>This little website is just a small gift from my heart to yours—made with a lot of love, just to remind you how deeply you matter to me.</p>
+
+      <p class="letter-sign">Always yours,<br>Your favourite person ❤️</p>
+
+      <div class="letter-footer">
+        <button class="btn" onclick="revealGallery()">One last thing for you… ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 3: POLAROID PHOTO GALLERY -->
+  <div id="gallery-stage" class="stage">
+    <h1 class="gallery-title">My Favourite Views ❤️</h1>
+    <p class="gallery-sub">Proof that you look unreal in traditional.</p>
+
+    <div class="polaroid-grid">
+      <div class="polaroid">
+        <img src="IMG_20261216_161646.jpg" alt="Sharvari smiling" />
+        <div class="polaroid-caption">That black kurti, those jhumkas, the nose pin, and that smile… honestly unfair how pretty you are ✨❤️</div>
+      </div>
+
+      <div class="polaroid">
+        <img src="Screenshot_20261216_161631.jpg" alt="Sharvari at sunset" />
+        <div class="polaroid-caption">The sunset tried its best, but you were still the best view in the whole frame 🌅🤍</div>
+      </div>
+    </div>
+
+    <p class="final-note">I love you, Sharvari. More than words can ever say. ❤️</p>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        text: "First, how is my favourite girl doing today?",
+        options: [
+          "Doing amazing ✨",
+          "A little tired",
+          "Could use a hug 🤍",
+          "Always fabulous, obviously"
+        ]
+      },
+      {
+        text: "Be honest… did you know how gorgeous you looked in those pictures today?",
+        options: [
+          "Maybe a little 😌",
+          "Stoppp, you're making me blush",
+          "I was waiting for you to notice",
+          "Tell me again 👀"
+        ]
+      },
+      {
+        text: "What’s the best part about us when we’re actually getting along?",
+        options: [
+          "Our endless talks",
+          "Laughing over silly things",
+          "Just feeling understood",
+          "All of it, honestly ❤️"
+        ]
+      },
+      {
+        text: "Ready to open a little letter I wrote just for you?",
+        options: [
+          "Yes, show me! 💌",
+          "I'm curious now…",
+          "Always ready for you"
+        ]
+      }
+    ];
+
+    let currentQ = 0;
+
+    function showStage(id) {
+      document.querySelectorAll('.stage').forEach(el => el.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startQuestions() {
+      showStage('question-stage');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = questions[currentQ];
+      document.getElementById('q-count').textContent = `Question ${currentQ + 1} of ${questions.length}`;
+      document.getElementById('q-text').textContent = q.text;
+
+      const optionsBox = document.getElementById('q-options');
+      optionsBox.innerHTML = '';
+
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt;
+        btn.onclick = nextQuestion;
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function nextQuestion() {
+      currentQ++;
+      if (currentQ < questions.length) {
+        renderQuestion();
+      } else {
+        showStage('envelope-stage');
+      }
+    }
+
+    function openEnvelope() {
+      const env = document.getElementById('envelope');
+      env.classList.add('open');
+      setTimeout(() => {
+        showStage('letter-stage');
+      }, 650);
+    }
+
+    function revealGallery() {
+      showStage('gallery-stage');
+    }
+  </script>
+
+</body>
+</html>
